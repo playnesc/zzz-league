@@ -688,6 +688,32 @@ textarea {
 	margin-bottom: -8px;
 }
 
+/* A close row directly followed by a title is lifted out of the flow (no position offsets, so it
+   stays at the card's top-right content corner) and the title takes its place — the title and
+   the cross share one line. The -3px centers the 28px button on the title's 21.6px line. */
+.close-row:has(+ .popup-title) {
+	position: absolute;
+	align-self: flex-end;
+	margin: -3px 0 0;
+}
+
+.close-row + .popup-title {
+	padding-right: 32px;
+}
+
+/* Match popup: the small centered tournament label gets the same treatment. Padding on both
+   sides keeps it centered, and -6px centers the button on its 14.85px line. */
+.close-row:has(+ .tournament-label) {
+	position: absolute;
+	align-self: flex-end;
+	margin: -6px 0 0;
+}
+
+.close-row + .tournament-label {
+	padding: 0 32px;
+	line-height: 1.35;
+}
+
 .popup-title {
 	font-size: var(--fs-lg);
 	font-weight: 800;

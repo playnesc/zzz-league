@@ -308,6 +308,11 @@
 		return teamId ? getTeamLabel(teamId) : getPlayerName(uid);
 	}
 
+	// Bracket matches whose feeder match isn't finished yet have an empty side.
+	function getHeaderSideLabel(uid: string | null, teamId: string | null) {
+		return uid || teamId ? getSideLabel(uid, teamId) : $_("common.tbd");
+	}
+
 	function getPlayerClass(
 		player: string | null,
 		winnerId: string | null,
@@ -529,7 +534,7 @@
 				match.p1 ?? match.p1TeamId,
 				match.winnerId ?? match.winnerTeamId,
 				match.techLossUid ?? match.techLossTeamId,
-			)}">{getSideLabel(match.p1, match.p1TeamId)}</span
+			)}">{getHeaderSideLabel(match.p1, match.p1TeamId)}</span
 		>
 		<span class="match-vs">{$_("common.versus")}</span>
 		<span
@@ -537,7 +542,7 @@
 				match.p2 ?? match.p2TeamId,
 				match.winnerId ?? match.winnerTeamId,
 				match.techLossUid ?? match.techLossTeamId,
-			)}">{getSideLabel(match.p2, match.p2TeamId)}</span
+			)}">{getHeaderSideLabel(match.p2, match.p2TeamId)}</span
 		>
 	</div>
 	{#if match.resultP1 && match.resultP2}
