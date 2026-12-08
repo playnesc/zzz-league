@@ -6,6 +6,7 @@
 		"doubleElimination": "Double elimination",
 		"notSet": "Not set",
 		"versus": "vs",
+		"tbd": "TBD",
 		"cancel": "Cancel",
 		"save": "Save",
 		"close": "Close",
@@ -618,8 +619,6 @@
 		"eliminated": "out",
 		"toLosersBracket": "losers bracket",
 		"championNext": "Winner is the tournament champion",
-		"finalStandings": "Final standings",
-		"prizeElo": "+{n} Elo",
 		"confirmReset": "Reset and save",
 		"confirmResetMessage": "Changing the winner resets matches that were already played after this one: {matches}. Their results and Elo will be undone.",
 		"moveEntrant": "Move {name}"
